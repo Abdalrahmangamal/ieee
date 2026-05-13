@@ -1,0 +1,100 @@
+@import 'tailwindcss';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+@source '../**/*.blade.php';
+@source '../**/*.js';
+@source '../**/*.ts';
+@source '../**/*.tsx';
+
+@theme {
+    --font-sans: 'Sora', 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
+        'Segoe UI Symbol', 'Noto Color Emoji';
+    --color-ivee-bg: #020817;
+    --color-ivee-surface: rgba(15, 23, 42, 0.72);
+    --color-ivee-surface-strong: rgba(15, 23, 42, 0.88);
+    --color-ivee-border: rgba(96, 165, 250, 0.18);
+    --color-ivee-glow: rgba(59, 130, 246, 0.3);
+}
+
+@layer base {
+    * {
+        @apply border-slate-800;
+    }
+
+    body {
+        min-height: 100vh;
+        background:
+            radial-gradient(circle at top, rgba(37, 99, 235, 0.25), transparent 30%),
+            radial-gradient(circle at bottom right, rgba(14, 165, 233, 0.18), transparent 24%),
+            linear-gradient(180deg, #020617 0%, #020817 48%, #020617 100%);
+    }
+
+    ::selection {
+        @apply bg-sky-400/30 text-white;
+    }
+}
+
+@layer components {
+    .ivee-shell {
+        @apply relative min-h-screen overflow-hidden;
+    }
+
+    .ivee-shell::before,
+    .ivee-shell::after {
+        content: '';
+        position: absolute;
+        inset: auto;
+        border-radius: 9999px;
+        filter: blur(90px);
+        pointer-events: none;
+    }
+
+    .ivee-shell::before {
+        width: 18rem;
+        height: 18rem;
+        top: 5rem;
+        left: -4rem;
+        background: rgba(14, 165, 233, 0.14);
+    }
+
+    .ivee-shell::after {
+        width: 22rem;
+        height: 22rem;
+        right: -6rem;
+        bottom: 3rem;
+        background: rgba(59, 130, 246, 0.16);
+    }
+
+    .glass-card {
+        @apply rounded-[28px] border border-white/10 bg-slate-900/70 shadow-[0_24px_80px_rgba(2,6,23,0.55)] backdrop-blur-xl;
+    }
+
+    .glass-panel {
+        @apply rounded-2xl border border-sky-400/10 bg-slate-950/60 backdrop-blur;
+    }
+
+    .headline-gradient {
+        @apply bg-gradient-to-r from-white via-sky-100 to-sky-300 bg-clip-text text-transparent;
+    }
+
+    .signal-option {
+        @apply flex w-full items-center justify-between rounded-2xl border border-white/8 bg-white/4 px-4 py-4 text-left text-sm text-slate-200 transition duration-300 hover:border-sky-300/30 hover:bg-sky-400/10 hover:text-white;
+    }
+
+    .signal-option-active {
+        @apply border-sky-300/50 bg-sky-400/15 text-white shadow-[0_0_0_1px_rgba(125,211,252,0.25)] shadow-sky-500/10;
+    }
+
+    .signal-input {
+        @apply w-full rounded-2xl border border-white/10 bg-slate-950/70 px-4 py-3 text-sm text-white outline-none transition placeholder:text-slate-500 focus:border-sky-300/40 focus:ring-2 focus:ring-sky-400/15;
+    }
+
+    .signal-button-primary {
+        @apply inline-flex items-center justify-center rounded-2xl bg-gradient-to-r from-sky-400 to-blue-500 px-5 py-3 text-sm font-semibold text-slate-950 transition hover:scale-[1.01] hover:shadow-[0_16px_40px_rgba(56,189,248,0.28)] disabled:cursor-not-allowed disabled:opacity-40;
+    }
+
+    .signal-button-secondary {
+        @apply inline-flex items-center justify-center rounded-2xl border border-white/10 bg-white/6 px-5 py-3 text-sm font-semibold text-white transition hover:border-sky-300/30 hover:bg-white/10 disabled:cursor-not-allowed disabled:opacity-40;
+    }
+}
